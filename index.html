@@ -49,6 +49,46 @@ new THREE.MeshStandardMaterial({color:0x398b38}));
 ground.rotation.x=-Math.PI/2;
 ground.position.z=-150;
 scene.add(ground);
+  
+// CITY BUILDINGS
+for(let cityZ=10; cityZ>-400; cityZ-=35){
+  for(let side of [-1,1]){
+    const h=12+Math.random()*18;
+    const w=7+Math.random()*5;
+
+    const building=new THREE.Mesh(
+      new THREE.BoxGeometry(w,h,12),
+      new THREE.MeshStandardMaterial({
+        color:0x668899
+      })
+    );
+
+    building.position.set(side*15,h/2,cityZ);
+    scene.add(building);
+  }
+}
+
+// CITY TREES
+for(let treeZ=0; treeZ>-400; treeZ-=18){
+  for(let side of [-1,1]){
+    const trunk=new THREE.Mesh(
+      new THREE.CylinderGeometry(.3,.4,3,8),
+      new THREE.MeshStandardMaterial({color:0x79502b})
+    );
+
+    trunk.position.set(side*9,1.5,treeZ);
+    scene.add(trunk);
+
+    const leaves=new THREE.Mesh(
+      new THREE.SphereGeometry(2.2,8,8),
+      new THREE.MeshStandardMaterial({color:0x16852b})
+    );
+
+    leaves.position.set(side*9,4,treeZ);
+    scene.add(leaves);
+  }
+}
+
 
 const road = new THREE.Mesh(
 new THREE.PlaneGeometry(12,500),
