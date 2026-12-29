@@ -195,6 +195,7 @@ function animate(){
 requestAnimationFrame(animate);
 car.position.x=Math.max(-4,Math.min(4,car.position.x+steer*.09));
 car.position.z-=speed;
+  road.position.z = car.position.z - 150;
 camera.position.x+=(car.position.x-camera.position.x)*.06;
 camera.position.z=car.position.z+9;
 camera.lookAt(car.position.x,1,car.position.z-5);
