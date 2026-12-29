@@ -98,12 +98,16 @@ road.position.y=.02;
 road.position.z=-150;
 scene.add(road);
 
-for(let z=0;z>-400;z-=12){
-const line=new THREE.Mesh(
-new THREE.BoxGeometry(.15,.04,5),
-new THREE.MeshBasicMaterial({color:0xffffff}));
-line.position.set(0,.06,z);
-scene.add(line);
+const laneMarks = [];
+
+for(let z=20; z>-500; z-=12){
+  const line = new THREE.Mesh(
+    new THREE.BoxGeometry(.15,.04,5),
+    new THREE.MeshBasicMaterial({color:0xffffff})
+  );
+  line.position.set(0,.06,z);
+  scene.add(line);
+  laneMarks.push(line);
 }
 
 const car=new THREE.Group();
